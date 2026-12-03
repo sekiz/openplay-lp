@@ -1,49 +1,62 @@
 ---
-const { t } = Astro.props;
+// Geliştirici bölümü: Unity / TypeScript / MCP seçici, örnek kod ve rehber bağlantıları.
+import { useTranslations, localePath } from '../i18n/index.js';
+import { code } from '../data/code.js';
+const { lang, page = false } = Astro.props;
+const t = useTranslations(lang).site;
+const L = (p) => localePath(lang, p);
+const H = page ? 'h1' : 'h2', Sub = page ? 'h2' : 'h3';
 ---
-<section id="developers" class="dev">
-<div class="wrap">
-  <div class="head"><div class="eyebrow"><i></i>{t.developer_experience}</div><h2>{t.start_with_the_tools} <em>{t.you_already_use}</em></h2><p class="sub">{t.two_sdks_two_quick_start}</p></div>
-  <div class="two">
-    <div class="card sdk">
-      <div class="hd"><span class="lg">U</span><h3>{t.i_build_with_unity}</h3></div>
-      <p>{t.connect_player_accounts_cloud_saves}</p>
-      <div class="code"><div class="ct"><span class="on">C#</span><span class="tag">{t.sample_code}</span></div>
-<pre><span class="k">var</span> player = <span class="k">await</span> OpenPlay.Auth.<span class="f">SignInAsGuestAsync</span>();
-
-<span class="k">await</span> OpenPlay.CloudSave.<span class="f">SaveAsync</span>(<span class="s">{t.code_save_slot}</span>, state);
-<span class="k">var</span> items = <span class="k">await</span> OpenPlay.Inventory.<span class="f">ListAsync</span>();</pre></div>
-      <div class="ft"><a class="btn d sm">{t.unity_quick_start}</a><a class="tl">{t.unity_sdk_reference}<svg><use href="#i-chev"/></svg></a></div>
+<section class="band dark" id="developers" aria-labelledby="dev-h">
+  <div class="frame">
+    <div class="sh center">
+      <H id="dev-h"><span>{t.start_with_the_tools}</span> <span>{t.you_already_use}</span></H>
+      <p>{t.two_sdks_two_quick_start_guides_same}</p>
     </div>
-    <div class="card sdk">
-      <div class="hd"><span class="lg ts">TS</span><h3>{t.i_build_web_games_with}</h3></div>
-      <p>{t.sign_in_and_read_on}</p>
-      <div class="code"><div class="ct"><span>{t.client}</span><span class="on">{t.server_bff}</span><span class="tag">{t.sample_code}</span></div>
-<pre><span class="c">{t.the_api_key_never_leaves}</span>
-<span class="k">await</span> op.rewards.<span class="f">grant</span>(&#123;
-  playerId, reward: <span class="s">{t.code_reward_id}</span>,
-&#125;);</pre></div>
-      <div class="ft"><a class="btn d sm">{t.typescript_quick_start}</a><a class="tl">{t.bff_guide}<svg><use href="#i-chev"/></svg></a></div>
+    <p class="dev-tabs-l" id="dev-l">{t.works_with}</p>
+    <div class="dev-tabs" role="tablist" aria-labelledby="dev-l">
+      <button class="dev-tab" type="button" role="tab" id="dt-unity" aria-selected="true" aria-controls="dp-unity" tabindex="0"><span class="lg" aria-hidden="true">U</span>Unity</button>
+      <button class="dev-tab" type="button" role="tab" id="dt-ts" aria-selected="false" aria-controls="dp-ts" tabindex="-1"><span class="lg" aria-hidden="true">TS</span>TypeScript</button>
+      <button class="dev-tab" type="button" role="tab" id="dt-mcp" aria-selected="false" aria-controls="dp-mcp" tabindex="-1"><span class="lg" aria-hidden="true">&gt;_</span>MCP</button>
+    </div>
+
+    <div class="dev-panel" id="dp-unity" role="tabpanel" aria-labelledby="dt-unity">
+      <div class="dev-desc"><Sub>{t.i_build_with_unity}</Sub><p>{t.connect_player_accounts_cloud_saves_and_rewa}</p></div>
+      <div class="code-win">
+        <div class="code-h"><span class="fname">C#</span><span class="lbl">{t.sample_code}</span><button class="copy" type="button">{t.copy}</button></div>
+        <div class="code-body"><span class="ln" aria-hidden="true">{"1\n2\n3\n4"}</span><pre set:html={code.developers0[lang]}></pre></div>
+        <div class="code-f"><a class="arrow-link" href={L('/platform/') + '#unity-sdk'} data-sys="unity-sdk">{t.unity_quick_start} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="arrow-link" href={L('/platform/') + '#unity-sdk'} data-sys="unity-sdk">{t.unity_sdk_reference} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+      </div>
+    </div>
+
+    <div class="dev-panel" id="dp-ts" role="tabpanel" aria-labelledby="dt-ts" hidden>
+      <div class="dev-desc"><Sub>{t.i_build_web_games_with_typescript}</Sub><p>{t.handle_sign_in_and_reads_on_the}</p></div>
+      <div class="code-win">
+        <div class="code-h">
+          <span class="sw2" role="group" aria-label={t.where_the_code_runs}><button type="button" aria-pressed="false" data-side="client">{t.client}</button><button type="button" aria-pressed="true" data-side="server">{t.server_bff}</button></span>
+          <span class="lbl">{t.sample_code}</span><button class="copy" type="button">{t.copy}</button>
+        </div>
+        <div class="code-body" data-side="server"><span class="ln" aria-hidden="true">{"1\n2\n3\n4"}</span><pre set:html={code.developers1[lang]}></pre></div>
+        <div class="code-body" data-side="client" hidden><span class="ln" aria-hidden="true">{"1\n2\n3\n4\n5\n6"}</span><pre set:html={code.developers2[lang]}></pre></div>
+        <div class="code-f"><a class="arrow-link" href={L('/platform/') + '#typescript-sdk'} data-sys="typescript-sdk">{t.typescript_quick_start} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="arrow-link" href={L('/platform/') + '#bff-pattern'} data-sys="bff-pattern">{t.bff_guide} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+      </div>
+    </div>
+
+    <div class="dev-panel" id="dp-mcp" role="tabpanel" aria-labelledby="dt-mcp" hidden>
+      <div class="dev-desc"><Sub>{t.with_your_coding_assistant_over_mcp}</Sub><p>{t.your_assistant_reads_your_games_catalog_and}</p></div>
+      <div class="code-win">
+        <div class="code-h"><span class="fname">{t.coast_rally_sample_session}</span><button class="copy" type="button" style="margin-left:auto">{t.copy}</button></div>
+        <div class="code-body"><span class="ln" aria-hidden="true">{"1\n2\n3\n4\n5"}</span><pre set:html={code.developers3[lang]}></pre></div>
+        <div class="code-f"><a class="arrow-link" href={L('/platform/') + '#using-mcp-and-agents-md'} data-sys="using-mcp-and-agents-md">{t.mcp_guide} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="arrow-link" href={L('/platform/') + '#using-mcp-and-agents-md'} data-sys="using-mcp-and-agents-md">{t.agents_md_guide} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+      </div>
+    </div>
+
+    <div class="res" id="guides">
+      <a href={L('/platform/') + '#webhook-events'} data-sys="webhook-events"><b>{t.webhook_events} <svg aria-hidden="true"><use href="#i-arrow"/></svg></b><span>{t.forward_events_such_as_purchases_and_rewards}</span></a>
+      <a href={L('/platform/') + '#plugins'} data-sys="plugins"><b>{t.writing_plugins} <svg aria-hidden="true"><use href="#i-arrow"/></svg></b><span>{t.write_your_own_server_logic_upload_it}</span></a>
+      <a href={L('/platform/') + '#going-live-and-hosting'} data-sys="going-live-and-hosting"><b>{t.hosting_and_architecture} <svg aria-hidden="true"><use href="#i-arrow"/></svg></b><span>{t.see_how_studios_games_and_services_fit}</span></a>
+      <a href={L('/platform/') + '#rate-limits-and-versioning'} data-sys="rate-limits-and-versioning"><b>{t.api_reference} <svg aria-hidden="true"><use href="#i-arrow"/></svg></b><span>{t.errors_idempotency_pagination_rate_limits_ve}</span></a>
+      <a href={L('/platform/') + '#going-live-and-hosting'} data-sys="going-live-and-hosting"><b>{t.going_live} <svg aria-hidden="true"><use href="#i-arrow"/></svg></b><span>{t.a_security_and_troubleshooting_checklist_bef}</span></a>
     </div>
   </div>
-  <div class="sec">
-    <div class="mcp">
-      <h3>{t.with_your_coding_assistant_over}</h3>
-      <p>{t.your_assistant_reads_your_games}</p>
-      <div class="term"><div class="tt"><i></i><i></i><i></i><span>{t.coast_rally_sample_session}</span></div><pre><span class="u">{t.add_sprint_badge_to_the}</span>
-<span class="o">{t.item_created_item_sprint_badge}</span>
-
-<span class="u">{t.what_is_in_adas_inventory}</span>
-<span class="o">{t.n4_item_types_9_items}</span></pre></div>
-      <div class="ft"><a class="tl">{t.mcp_guide}<svg><use href="#i-chev"/></svg></a><a class="tl">{t.agents_md_guide}<svg><use href="#i-chev"/></svg></a></div>
-    </div>
-    <div class="card paths">
-      <a><span class="i"><svg><use href="#i-hook"/></svg></span><b>{t.webhook_events}</b>{t.forward_events_such_as_purchases}<svg><use href="#i-chev"/></svg></a>
-      <a><span class="i"><svg><use href="#i-plug"/></svg></span><b>{t.writing_plugins}</b>{t.write_your_own_server_logic}<svg><use href="#i-chev"/></svg></a>
-      <a><span class="i"><svg><use href="#i-server"/></svg></span><b>{t.hosting_and_architecture}</b>{t.see_how_studio_games_and}<svg><use href="#i-chev"/></svg></a>
-      <a><span class="i"><svg><use href="#i-code"/></svg></span><b>{t.api_reference}</b>{t.errors_idempotency_pagination_rate_limits}<svg><use href="#i-chev"/></svg></a>
-      <a><span class="i"><svg><use href="#i-rocket"/></svg></span><b>{t.going_live}</b>{t.a_security_and_troubleshooting_checklist}<svg><use href="#i-chev"/></svg></a>
-    </div>
-  </div>
-</div>
 </section>

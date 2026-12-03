@@ -1,38 +1,70 @@
 ---
-const { t } = Astro.props;
+// Üç adım: yatay kayan kart dizisi.
+import { useTranslations, localePath } from '../i18n/index.js';
+import { code } from '../data/code.js';
+const { lang, page = false } = Astro.props;
+const t = useTranslations(lang).site;
+const L = (p) => localePath(lang, p);
 ---
-<section id="how-it-works" class="how">
-<div class="wrap">
-  <div class="head c"><div class="eyebrow"><i></i>{t.how_it_works}</div><h2>{t.your_first_player_in_the}<br><em>{t.in_three_steps}</em></h2><p class="sub">{t.one_game_one_sdk_one}</p></div>
-  <div class="steps">
-    <div class="card step">
-      <div class="ui"><div class="list">
-        <div class="o"><span class="g"><svg><use href="#pusula"/></svg></span><span>{t.coast_rally}<small>{t.slug_coast_rally}</small></span><span class="st">{t.live}</span></div>
-        <div class="o"><span class="g b"><svg><use href="#rozet"/></svg></span><span>{t.mountain_trail}<small>{t.slug_mountain_trail}</small></span><span class="st d">{t.draft}</span></div>
-        <div class="o add">{t.new_game}</div>
-      </div></div>
-      <div class="tx"><div class="k"><span class="sn">1</span><h3>{t.create_your_game}</h3></div><p>{t.create_a_game_under_your}</p></div>
+<section class="band dark" id="how-it-works" aria-labelledby="nasil-h">
+  <div class="frame">
+    <div class="st-head">
+      <h2 id="nasil-h"><span>{t.your_first_player_in_the_panel}</span> <span>{t.in_three_steps}</span></h2>
+      <p>{t.one_game_one_sdk_one_result_in}</p>
     </div>
-    <div class="card step">
-      <div class="ui" style="padding:12px"><div class="code">
-        <div class="ct"><span>Unity</span><span class="on">TypeScript</span><span class="tag">{t.sample_code}</span></div>
-<pre><span class="k">import</span> &#123; OpenPlay &#125; <span class="k">from</span> <span class="s">"@openplay/sdk"</span>;
-
-<span class="k">const</span> op = <span class="k">new</span> <span class="f">OpenPlay</span>(&#123;
-  game: <span class="s">{t.code_game_slug}</span>,
-&#125;);
-<span class="k">await</span> op.auth.<span class="f">signInAsGuest</span>();</pre>
-      </div></div>
-      <div class="tx"><div class="k"><span class="sn">2</span><h3>{t.pick_your_sdk_and_connect}</h3></div><p>{t.unity_or_typescript_the_player}</p></div>
-    </div>
-    <div class="card step">
-      <div class="ui"><div class="list">
-        <div class="o" style="background:var(--golds)"><span>{t.new_player_ply_7f3a}<small>{t.guest_sign_in_typescript_sdk}</small></span><span class="tm" style="margin-left:auto">{t.n1_min}</span></div>
-        <div class="o"><span>{t.session_started}<small>{t.coast_rally_web}</small></span><span class="tm" style="margin-left:auto">{t.n1_min}</span></div>
-        <div class="o"><span>{t.cloud_save_written}<small>{t.save_1_2_kb}</small></span><span class="tm" style="margin-left:auto">{t.just_now}</span></div>
-      </div></div>
-      <div class="tx"><div class="k"><span class="sn">3</span><h3>{t.see_the_result_in_the}</h3></div><p>{t.the_player_the_session_and}</p></div>
+    <ol class="rail" id="rail" tabindex="0" aria-label={t.three_steps_scrolls_sideways}>
+      <li class="scard" id="sc-1">
+        <img class="sc-art" src="/assets/race-bg.webp" width="1440" height="810" alt="" loading="lazy">
+        <div class="sc-top"><span>{t.studio}</span><span class="sc-n" aria-hidden="true">01</span></div>
+        <h3>{t.create_your_game}</h3>
+        <p>{t.create_a_game_under_your_studio_your}</p>
+        <div class="mini">
+          <ul class="mini-list">
+            <li class="hl"><span class="gt"><svg aria-hidden="true"><use href="#i-reward"/></svg></span><span>{t.coast_rally}<small>{t.coast_rally_2}</small></span><span class="pill live">{t.live}</span></li>
+            <li><span class="gt"><svg aria-hidden="true"><use href="#i-cloud"/></svg></span><span>{t.mountain_trail}<small>{t.mountain_trail_2}</small></span><span class="pill">{t.draft}</span></li>
+            <li class="add"><span>{t.new_game}</span></li>
+          </ul>
+        </div>
+        <div class="sc-bot"><span class="sc-pill">{t.one_studio_two_games}</span><a class="sc-go" href={L('/platform/') + '#multi-game'} data-sys="multi-game" aria-label={t.open_the_multi_game_system_in_the}><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+      </li>
+      <li class="scard" id="sc-2">
+        <img class="sc-art" src="/assets/gate-bg.webp" width="1440" height="810" alt="" loading="lazy">
+        <div class="sc-top"><span>SDK</span><span class="sc-n" aria-hidden="true">02</span></div>
+        <h3>{t.pick_your_sdk_and_connect_your_game}</h3>
+        <p>{t.unity_or_typescript_the_player_signs_in}</p>
+        <div class="mini">
+          <div class="mini-tabs" role="tablist" aria-label="SDK">
+            <button type="button" role="tab" id="s2-ts" aria-selected="true" aria-controls="s2-panel" tabindex="0">TypeScript</button>
+            <button type="button" role="tab" id="s2-unity" aria-selected="false" aria-controls="s2-panel" tabindex="-1">Unity</button>
+            <span class="lbl">{t.sample_code}</span>
+          </div>
+          <div id="s2-panel" role="tabpanel" aria-labelledby="s2-ts">
+<pre data-sdk="ts" set:html={code.howitworks0[lang]}></pre>
+<pre data-sdk="unity" hidden set:html={code.howitworks1[lang]}></pre>
+          </div>
+        </div>
+        <div class="sc-bot"><span class="sc-pill">{t.guest_sign_in}</span><a class="sc-go" href={L('/developers/')} aria-label={t.go_to_the_developer_page}><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+      </li>
+      <li class="scard" id="sc-3">
+        <img class="sc-art" src="/assets/camp-bg.webp" width="1440" height="810" alt="" loading="lazy">
+        <div class="sc-top"><span>{t.panel}</span><span class="sc-n" aria-hidden="true">03</span></div>
+        <h3>{t.see_the_result_in_the_panel}</h3>
+        <p>{t.the_player_the_session_and_the_first}</p>
+        <div class="mini">
+          <ul class="mini-list">
+            <li class="hl"><span class="gt"><svg aria-hidden="true"><use href="#i-user"/></svg></span><span>{t.new_player_ply_c41d}<small>{t.guest_sign_in_typescript_sdk}</small></span><span class="pill">{t.n_1_min_ago}</span></li>
+            <li><span class="gt"><svg aria-hidden="true"><use href="#i-bolt"/></svg></span><span>{t.session_started}<small>{t.coast_rally_web}</small></span><span class="pill">{t.n_1_min_ago}</span></li>
+            <li><span class="gt"><svg aria-hidden="true"><use href="#i-cloud"/></svg></span><span>{t.cloud_save_written}<small>{t.save_1_2_kb}</small></span><span class="pill">{t.just_now}</span></li>
+          </ul>
+        </div>
+        <div class="sc-bot"><span class="sc-pill">{t.players_screen}</span><a class="sc-go" href={L('/') + '#m-panel'} aria-label={t.go_to_the_studio_panel}><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+      </li>
+    </ol>
+    <div class="rail-ctl">
+      <button class="rc-btn" id="rc-prev" type="button" aria-label={t.previous_step} disabled><svg aria-hidden="true" style="transform:scaleX(-1)"><use href="#i-arrow"/></svg></button>
+      <button class="rc-btn" id="rc-next" type="button" aria-label={t.next_step}><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <span class="rc-count" id="rc-count" aria-live="polite"><b>01</b> / 03</span>
+      <span class="rc-track" aria-hidden="true"><i id="rc-fill"></i></span>
     </div>
   </div>
-</div>
 </section>

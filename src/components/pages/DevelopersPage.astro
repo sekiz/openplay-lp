@@ -1,0 +1,21 @@
+---
+// Geliştiriciler sayfası: SDK seçici, örnek kod, rehber bağlantıları.
+import Base from '../../layouts/Base.astro';
+import SiteHeader from '../SiteHeader.astro';
+import SiteFooter from '../SiteFooter.astro';
+import Developers from '../Developers.astro';
+import Cta from '../Cta.astro';
+import { useTranslations, localePath } from '../../i18n/index.js';
+import { organization, breadcrumbs } from '../../lib/seo.js';
+const { lang } = Astro.props;
+const u = useTranslations(lang).ui;
+const jsonld = [organization(Astro.site), breadcrumbs(Astro.site, [[u.home, localePath(lang)], [u.nav.dev, localePath(lang, '/developers/')]])];
+---
+<Base lang={lang} title={u.developersTitle} description={u.developersDescription} path="/developers/" jsonld={jsonld} sub>
+  <SiteHeader lang={lang} path="/developers/" always current="developers" />
+  <main id="main">
+    <Developers lang={lang} page />
+    <Cta lang={lang} />
+  </main>
+  <SiteFooter lang={lang} path="/developers/" />
+</Base>

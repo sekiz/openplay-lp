@@ -1,0 +1,37 @@
+---
+// Site üst çubuğu. Ana sayfada hero geçilince görünür; alt sayfalarda (always) hep açıktır.
+// alternates: bu sayfanın gerçekten bulunduğu diller. Diğer diller için dil düğmesi fallbackPath'e gider.
+import { locales, localePath, useTranslations } from '../i18n/index.js';
+const { lang, path = '/', always = false, current = '', alternates = locales, fallbackPath = '/' } = Astro.props;
+const u = useTranslations(lang).ui, meta = useTranslations(lang).meta;
+const L = (p) => localePath(lang, p);
+const links = [
+  ['platform', L('/platform/'), u.nav.platform],
+  ['how', L('/') + '#how-it-works', u.nav.how],
+  ['developers', L('/developers/'), u.nav.dev],
+  ['blog', L('/blog/'), u.nav.blog],
+];
+const langHref = (l) => localePath(l, alternates.includes(l) ? path : fallbackPath);
+---
+<a class="skip" href="#main">{u.skip}</a>
+<header class:list={['sticky', { show: always, always }]} id="sticky">
+  <div class="sticky-in">
+    <a class="hx-logo" href={L('/')}><svg aria-hidden="true"><use href="#i-logo" /></svg>OpenPlay</a>
+    <nav aria-label={u.sections}>
+      <ul>{links.map(([id, href, label]) => <li><a href={href} aria-current={id === current ? 'page' : undefined}>{label}</a></li>)}</ul>
+    </nav>
+    <div class="sticky-r">
+      <div class="hx-lang" role="group" aria-label={meta.langLabel}>
+        {locales.map((l) => <a href={langHref(l)} hreflang={l} lang={l} aria-current={l === lang ? 'page' : undefined}>{l.toUpperCase()}</a>)}
+      </div>
+      <a class="btn btn-amber" href={L('/developers/')}>{u.quick}</a>
+      <button class="hx-menu-btn" id="site-menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" aria-label={u.menu}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none" /></svg></button>
+    </div>
+  </div>
+  <div class="site-menu" id="site-menu" hidden>
+    <ul>
+      {links.map(([id, href, label]) => <li><a href={href} aria-current={id === current ? 'page' : undefined}>{label}</a></li>)}
+      <li class="site-menu-lang">{locales.map((l) => <a href={langHref(l)} hreflang={l} lang={l} aria-current={l === lang ? 'page' : undefined}>{useTranslations(l).meta.langName}</a>)}</li>
+    </ul>
+  </div>
+</header>

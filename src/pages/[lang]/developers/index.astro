@@ -1,0 +1,10 @@
+---
+// Varsayılan dil dışındaki diller için aynı sayfa.
+import Page from '../../../components/pages/DevelopersPage.astro';
+import { locales, defaultLocale } from '../../../i18n/index.js';
+export function getStaticPaths() {
+  return locales.filter((l) => l !== defaultLocale).map((lang) => ({ params: { lang } }));
+}
+const { lang } = Astro.params;
+---
+<Page lang={lang} />

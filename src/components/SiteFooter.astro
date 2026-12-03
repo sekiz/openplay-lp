@@ -1,0 +1,33 @@
+---
+// Altbilgi: marka notu, site bağlantıları, dil ve dev OpenPlay yazısı.
+import { locales, localePath, useTranslations } from '../i18n/index.js';
+const { lang, path = '/', alternates = locales, fallbackPath = '/' } = Astro.props;
+const u = useTranslations(lang).ui, meta = useTranslations(lang).meta;
+const L = (p) => localePath(lang, p);
+const langHref = (l) => localePath(l, alternates.includes(l) ? path : fallbackPath);
+const letters = 'OpenPlay'.split('');
+---
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-row">
+      <div class="foot-brand">
+        <a class="hx-logo" href={L('/')}><svg aria-hidden="true"><use href="#i-logo" /></svg>OpenPlay</a>
+        <p>{u.disclaimer}</p>
+      </div>
+      <ul class="foot-links">
+        <li><span class="hx-lang" role="group" aria-label={meta.langLabel}>{locales.map((l) => <a href={langHref(l)} hreflang={l} lang={l} aria-current={l === lang ? 'page' : undefined}>{l.toUpperCase()}</a>)}</span></li>
+        <li><a href={L('/platform/')}>{u.nav.platform}</a></li>
+        <li><a href={L('/') + '#how-it-works'}>{u.nav.how}</a></li>
+        <li><a href={L('/developers/')}>{u.nav.dev}</a></li>
+        <li><a href={L('/developers/') + '#unity'}>Unity SDK</a></li>
+        <li><a href={L('/developers/') + '#typescript'}>TypeScript SDK</a></li>
+        <li><a href={L('/blog/')}>{u.nav.blog}</a></li>
+        <li><a href="/rss.xml">{u.rss}</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wordmark" id="wordmark" aria-hidden="true">
+    <div>{letters.map((c, i) => <span style={`--i:${i}`}>{c}</span>)}</div>
+    <div class="wm-fill">{letters.map((c, i) => <span style={`--i:${i}`}>{c}</span>)}</div>
+  </div>
+</footer>

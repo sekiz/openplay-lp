@@ -1,8 +1,9 @@
 import { defineConfig } from 'astro/config';
 
-// Yayın adresi: SITE_URL ortam değişkeniyle ya da aşağıdaki yer tutucuyu değiştirerek verin.
+// Yayın adresi: SITE_URL ortam değişkeniyle verilir; verilmezse şu anki yayın adresi kullanılır.
+// Kendi alan adına geçince SITE_URL'i ayarlayın ya da aşağıdaki adresi değiştirin.
 // canonical, hreflang, sitemap, RSS, robots.txt ve llms.txt adresleri bundan üretilir.
-const site = process.env.SITE_URL || 'https://openplay.example';
+const site = process.env.SITE_URL || 'https://openplay-lp.vercel.app';
 
 export default defineConfig({
   site,

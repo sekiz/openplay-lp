@@ -1,10 +1,10 @@
 ---
 // Blog dizini: öne çıkan yazı ve liste. Blog şeması (JSON-LD) ile birlikte.
 import Base from '../../layouts/Base.astro';
-import BlogHeader from './BlogHeader.astro';
-import Closing from '../Closing.astro';
+import SiteHeader from '../SiteHeader.astro';
+import SiteFooter from '../SiteFooter.astro';
 import '../../styles/blog.css';
-import { useTranslations, localeTags } from '../../i18n/index.js';
+import { useTranslations, localeTags, localePath } from '../../i18n/index.js';
 import { getPosts } from '../../lib/blog.js';
 import { organization, blogList, breadcrumbs } from '../../lib/seo.js';
 const { lang } = Astro.props;
@@ -12,18 +12,18 @@ const t = useTranslations(lang), b = t.blog;
 const posts = await getPosts(lang);
 const [first, ...rest] = posts;
 const fmt = (d) => d.toLocaleDateString(localeTags[lang], { year: 'numeric', month: 'long', day: 'numeric' });
-const jsonld = [organization(Astro.site), blogList(Astro.site, lang, b.title, b.description, posts), breadcrumbs(Astro.site, [[b.home, '/'], [b.navLabel, '/blog/']])];
+const jsonld = [organization(Astro.site), blogList(Astro.site, lang, b.title, b.description, posts), breadcrumbs(Astro.site, [[b.home, localePath(lang)], [b.navLabel, localePath(lang, '/blog/')]])];
 ---
-<Base lang={lang} title={b.title} description={b.description} path="/blog/" jsonld={jsonld}>
+<Base lang={lang} title={b.title} description={b.description} path="/blog/" jsonld={jsonld} sub>
+  <SiteHeader lang={lang} path="/blog/" always current="blog" />
+  <main class="blog" id="main">
   <div class="bl-top">
-    <BlogHeader t={t} lang={lang} path="/blog/" />
     <div class="bw bl-hero">
-      <p class="eyebrow"><i></i>{b.eyebrow}</p>
-      <h1>{b.h1a}<br /><em>{b.h1b}</em></h1>
+      <h1>{b.h1}</h1>
       <p class="bl-lede">{b.lede}</p>
     </div>
   </div>
-  <main class="bl-main">
+  <div class="bl-main">
     <div class="bw">
       {first && (
         <a class="bl-feat" href={first.url}>
@@ -46,9 +46,7 @@ const jsonld = [organization(Astro.site), blogList(Astro.site, lang, b.title, b.
       </ol>
       <p class="bl-rss"><a href="/rss.xml">{b.rss}</a></p>
     </div>
+  </div>
   </main>
-  <script>
-    import '../../scripts/wordmark.js';
-  </script>
-  <Closing t={t.closing} lang={lang} path="/blog/" />
+  <SiteFooter lang={lang} path="/blog/" />
 </Base>

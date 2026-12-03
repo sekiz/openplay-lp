@@ -1,8 +1,8 @@
 ---
 // Tek yazı sayfası. Başta "öne çıkanlar" özeti, sonda SSS; ikisi de yapılandırılmış veriye yazılır.
 import Base from '../../layouts/Base.astro';
-import BlogHeader from './BlogHeader.astro';
-import Closing from '../Closing.astro';
+import SiteHeader from '../SiteHeader.astro';
+import SiteFooter from '../SiteFooter.astro';
 import '../../styles/blog.css';
 import { render } from 'astro:content';
 import { useTranslations, localeTags, localePath, defaultLocale } from '../../i18n/index.js';
@@ -20,9 +20,10 @@ const jsonld = [organization(Astro.site), article(Astro.site, post, lang, '/og.j
 if (d.faq.length) jsonld.push(faqPage(d.faq));
 ---
 <Base lang={lang} title={`${d.title} · OpenPlay`} description={d.description} path={path} canonicalPath={post.canonicalPath} alternates={langs} ogType="article"
-  published={d.pubDate.toISOString()} modified={(d.updatedDate ?? d.pubDate).toISOString()} jsonld={jsonld}>
+  published={d.pubDate.toISOString()} modified={(d.updatedDate ?? d.pubDate).toISOString()} jsonld={jsonld} sub>
+  <SiteHeader lang={lang} path={path} always current="blog" alternates={langs} fallbackPath="/blog/" />
+  <main class="blog" id="main">
   <div class="bl-top post">
-    <BlogHeader t={t} lang={lang} path={path} />
     <div class="bw bp-head">
       <nav class="crumb2" aria-label="Breadcrumb"><a href={localePath(lang, '/blog/')}>{b.back}</a></nav>
       <p class="tags">{d.tags.join(', ')}</p>
@@ -31,7 +32,7 @@ if (d.faq.length) jsonld.push(faqPage(d.faq));
       <p class="bl-meta"><span>{b.by} {d.author === 'OpenPlay Team' ? b.team : d.author}</span><time datetime={d.pubDate.toISOString()}>{fmt(d.pubDate)}</time><span>{post.minutes} {b.minRead}</span></p>
     </div>
   </div>
-  <main class="bp-main">
+  <div class="bp-main">
     <div class="bw bp-grid">
       <aside class="bp-toc" aria-label={b.toc}>
         <p>{b.toc}</p>
@@ -50,16 +51,14 @@ if (d.faq.length) jsonld.push(faqPage(d.faq));
             {d.faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
           </section>
         )}
-        <aside class="bp-cta"><div><h2>{b.ctaTitle}</h2><p>{b.ctaBody}</p></div><a class="btn p" href={`${localePath(lang)}#developers`}>{b.ctaButton}</a></aside>
+        <aside class="bp-cta"><div><h2>{b.ctaTitle}</h2><p>{b.ctaBody}</p></div><a class="btn btn-amber" href={localePath(lang, '/developers/')}>{b.ctaButton}</a></aside>
       </article>
     </div>
     <div class="bw bp-rel">
       <h2>{b.related}</h2>
       <ul>{related.map((p) => <li><a href={p.url}><span class="tags">{p.data.tags.join(', ')}</span><b>{p.data.title}</b><span class="bl-meta"><span>{p.minutes} {b.minRead}</span></span></a></li>)}</ul>
     </div>
+  </div>
   </main>
-  <script>
-    import '../../scripts/wordmark.js';
-  </script>
-  <Closing t={t.closing} lang={lang} path={path} />
+  <SiteFooter lang={lang} path={path} alternates={langs} fallbackPath="/blog/" />
 </Base>

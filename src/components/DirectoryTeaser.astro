@@ -1,0 +1,34 @@
+---
+// Ana sayfa: sistem dizininin özeti. Beş başlık, her biri dizinde kendi süzgecine gider.
+import { useTranslations, localePath } from '../i18n/index.js';
+import { groups, systems } from '../data/systems.js';
+const { lang } = Astro.props;
+const t = useTranslations(lang).site, u = useTranslations(lang).ui;
+const L = (p) => localePath(lang, p);
+---
+<section class="band light" id="directory" aria-labelledby="dirt-h">
+  <div class="frame">
+    <div class="fd-head">
+      <div class="sh">
+        <h2 id="dirt-h"><span>{t.find_the_system}</span> <span>{t.your_game_needs}</span></h2>
+        <p>{t.the_whole_platform_under_five_headings_each}</p>
+      </div>
+      <p class="fd-total"><b>{systems.length}</b> {t.systems}<span>·</span><b>{groups.length}</b> {t.headings}</p>
+    </div>
+    <div class="res groups">
+      {groups.map((g) => {
+        const list = systems.filter((s) => s.group === g.id);
+        return (
+          <a href={L('/platform/') + '#' + g.id}>
+            <span class="ic-tile"><svg aria-hidden="true"><use href={`#${g.icon}`} /></svg></span>
+            <b>{g[lang].name} <svg aria-hidden="true"><use href="#i-arrow" /></svg></b>
+            <span>{g[lang].desc}</span>
+            <ul>{list.slice(0, 4).map((s) => <li>{s[lang].name}</li>)}</ul>
+            <em>{list.length} {t.systems}</em>
+          </a>
+        );
+      })}
+    </div>
+    <div class="teaser-foot"><a class="btn btn-amber" href={L('/platform/')}>{u.dirTeaserBtn} <svg aria-hidden="true"><use href="#i-arrow" /></svg></a></div>
+  </div>
+</section>
