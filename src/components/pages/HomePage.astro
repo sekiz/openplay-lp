@@ -1,0 +1,29 @@
+---
+// Ana sayfa: hero, platform modülleri, üç adım, dizin ve geliştirici özetleri, kapanış.
+import Base from '../../layouts/Base.astro';
+import SiteHeader from '../SiteHeader.astro';
+import SiteFooter from '../SiteFooter.astro';
+import Hero from '../Hero.astro';
+import Modules from '../Modules.astro';
+import HowItWorks from '../HowItWorks.astro';
+import DirectoryTeaser from '../DirectoryTeaser.astro';
+import DevelopersTeaser from '../DevelopersTeaser.astro';
+import Cta from '../Cta.astro';
+import { useTranslations } from '../../i18n/index.js';
+import { organization, website, software } from '../../lib/seo.js';
+const { lang } = Astro.props;
+const meta = useTranslations(lang).meta;
+const jsonld = [organization(Astro.site), website(Astro.site, lang, meta.description), software(Astro.site, lang, meta.description)];
+---
+<Base lang={lang} title={meta.title} description={meta.description} path="/" jsonld={jsonld} preloadHero>
+  <SiteHeader lang={lang} path="/" />
+  <Hero lang={lang} />
+  <main id="main">
+    <Modules lang={lang} />
+    <HowItWorks lang={lang} />
+    <DirectoryTeaser lang={lang} />
+    <DevelopersTeaser lang={lang} />
+    <Cta lang={lang} />
+  </main>
+  <SiteFooter lang={lang} path="/" />
+</Base>

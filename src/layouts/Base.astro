@@ -1,13 +1,14 @@
 ---
-import '../styles/tokens.css';
-import '../styles/base.css';
-import '../styles/hero.css';
-import '../styles/motion.css';
-import '../styles/responsive.css';
-import '../styles/premium.css';
-import Sprite from '../components/Sprite.astro';
+// Ortak sayfa iskeleti: yazı tipleri, stiller, SEO etiketleri, simgeler ve istemci betiği.
+import '@fontsource-variable/big-shoulders/standard.css';
+import '@fontsource-variable/geist';
+import '@fontsource-variable/geist-mono';
+import '../styles/site.css';
+import '../styles/extra.css';
+import Icons from '../components/Icons.astro';
+import ClientStrings from '../components/ClientStrings.astro';
 import { locales, defaultLocale, localePath, localeTags } from '../i18n/index.js';
-const { lang = defaultLocale, title, description, path = '/', noindex = false, ogType = 'website', ogImage = '/og.jpg', canonicalPath, alternates = locales, jsonld = [], published, modified } = Astro.props;
+const { lang = defaultLocale, title, description, path = '/', noindex = false, ogType = 'website', ogImage = '/og.jpg', canonicalPath, alternates = locales, jsonld = [], published, modified, sub = false, preloadHero = false, bodyClass = '' } = Astro.props;
 const abs = (p) => (Astro.site ? new URL(p, Astro.site).href : p);
 const canonical = abs(canonicalPath ?? localePath(lang, path));
 ---
@@ -19,7 +20,7 @@ const canonical = abs(canonicalPath ?? localePath(lang, path));
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
-    <meta name="theme-color" content="#171512" />
+    <meta name="theme-color" content="#13100d" />
     <link rel="canonical" href={canonical} />
     {alternates.map((l) => <link rel="alternate" hreflang={l} href={abs(localePath(l, path))} />)}
     {alternates.includes(defaultLocale) && <link rel="alternate" hreflang="x-default" href={abs(localePath(defaultLocale, path))} />}
@@ -39,12 +40,15 @@ const canonical = abs(canonicalPath ?? localePath(lang, path));
     <meta name="twitter:image" content={abs(ogImage)} />
     {jsonld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/assets/race-bg.webp" as="image" fetchpriority="high" />
+    {preloadHero && <link rel="preload" href="/assets/race-bg.webp" as="image" fetchpriority="high" />}
     <script is:inline>document.documentElement.classList.add('js')</script>
   </head>
-  <body>
-    <Sprite />
+  <body class:list={[{ sub }, bodyClass]}>
+    <Icons />
     <slot />
+    <ClientStrings lang={lang} />
+    <script>
+      import '../scripts/site.js';
+    </script>
   </body>
 </html>

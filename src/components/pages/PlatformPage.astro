@@ -1,0 +1,21 @@
+---
+// Platform sayfası: sistem dizininin tamamı.
+import Base from '../../layouts/Base.astro';
+import SiteHeader from '../SiteHeader.astro';
+import SiteFooter from '../SiteFooter.astro';
+import Directory from '../Directory.astro';
+import Cta from '../Cta.astro';
+import { useTranslations, localePath } from '../../i18n/index.js';
+import { organization, breadcrumbs } from '../../lib/seo.js';
+const { lang } = Astro.props;
+const u = useTranslations(lang).ui;
+const jsonld = [organization(Astro.site), breadcrumbs(Astro.site, [[u.home, localePath(lang)], [u.nav.platform, localePath(lang, '/platform/')]])];
+---
+<Base lang={lang} title={u.platformTitle} description={u.platformDescription} path="/platform/" jsonld={jsonld} sub>
+  <SiteHeader lang={lang} path="/platform/" always current="platform" />
+  <main id="main">
+    <Directory lang={lang} page />
+    <Cta lang={lang} shot={false} />
+  </main>
+  <SiteFooter lang={lang} path="/platform/" />
+</Base>

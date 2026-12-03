@@ -1,0 +1,8 @@
+---
+// İstemci betiğinin kullandığı metinler (dile göre).
+import { useTranslations } from '../i18n/index.js';
+const { lang } = Astro.props;
+const u = useTranslations(lang).ui, t = useTranslations(lang).site;
+const data = { copy: t.copy, copied: u.copied, selected: u.selected, seeAt: u.seeAt, shown: u.shown, shownOne: u.shownOne, cleared: u.cleared, none: t.no_system_matches_this_search };
+---
+<script type="application/json" id="op-i18n" set:html={JSON.stringify(data)} />

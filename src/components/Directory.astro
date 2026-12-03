@@ -1,16 +1,75 @@
 ---
-const { t } = Astro.props;
+// Sistem dizini: aramalı, süzülebilir 36 sistem ve ayrıntı kartı. Veri src/data/systems.js içinde.
+import { useTranslations, localePath } from '../i18n/index.js';
+import { groups, systems } from '../data/systems.js';
+const { lang, page = false } = Astro.props;
+const t = useTranslations(lang).site;
+const L = (p) => localePath(lang, p);
+const H = page ? 'h1' : 'h2', Sub = page ? 'h2' : 'h3';
+const u = useTranslations(lang).ui;
+const first = systems.find((s) => s.id === 'cloud-save'), fg = groups.find((g) => g.id === first.group);
+// sistemin sitede anlatıldığı yer: [sayfa, çapa] → adres ve görünen ad
+const AT = { home: (h) => L('/') + '#' + h, developers: () => L('/developers/') };
+const ATNAME = { 'm-player': t.player_and_progress, 'm-panel': t.studio_panel, 'm-economy': t.economy_and_content, 'm-social': t.social_and_real_time, 'how-it-works': u.nav.how, '': u.nav.dev };
+const data = {
+  groups: Object.fromEntries(groups.map((g) => [g.id, { name: g[lang].name, desc: g[lang].desc, ic: g.icon }])),
+  sys: Object.fromEntries(systems.map((s) => [s.id, { name: s[lang].name, desc: s[lang].desc, g: s.group, ic: s.icon, at: s.at ? AT[s.at[0]](s.at[1]) : '', atName: s.at ? ATNAME[s.at[1]] : '' }])),
+};
 ---
-<section id="features" class="dirs">
-<div class="wrap">
-  <div class="head c"><div class="eyebrow"><i></i>{t.the_whole_platform}</div><h2>{t.find_the_system}<br><em>{t.your_game_needs}</em></h2><p class="sub">{t.the_whole_platform_under_five}</p></div>
-  <div class="dg">
-    <div><span class="gi"><svg class="l"><use href="#i-user"/></svg></span><h3>{t.player}</h3><div class="gs">{t.sign_in_accounts_and_lasting}</div><ul><li>{t.guest_sign_in}</li><li>{t.email_and_password}</li><li>{t.oauth_and_google_sign_in}</li><li>{t.account_linking_and_deletion}</li><li>{t.sessions}</li><li>{t.characters}</li><li>{t.cloud_save}</li><li>{t.players_panel}</li></ul></div>
-    <div><span class="gi"><svg><use href="#pusula"/></svg></span><h3>{t.economy}</h3><div class="gs">{t.items_currencies_and_sales}</div><ul><li>{t.items_and_inventory}</li><li>{t.currencies_and_balance}</li><li>{t.store}</li><li>{t.in_app_purchases}</li><li>{t.rewards}</li></ul></div>
-    <div><span class="gi"><svg><use href="#rozet"/></svg></span><h3>{t.social}</h3><div class="gs">{t.services_that_involve_more_than}</div><ul><li>{t.social_features}</li><li>{t.chat}</li><li>{t.contests}</li><li>{t.leaderboards}</li><li>{t.notifications}</li><li>{t.real_time_connection}</li><li>{t.reconnection_and_limits}</li><li>{t.relay_plugin}</li></ul></div>
-    <div><span class="gi"><svg><use href="#harita"/></svg></span><h3>{t.content}</h3><div class="gs">{t.the_game_world_and_server}</div><ul><li>{t.scenes}</li><li>{t.assets_and_models}</li><li>{t.content_groups}</li><li>{t.game_rules}</li><li>{t.server_time}</li><li>{t.multi_game_several_games_in}</li></ul></div>
-    <div><span class="gi"><svg class="l"><use href="#i-term"/></svg></span><h3>{t.developer_tools}</h3><div class="gs">{t.sdks_extensions_and_operations}</div><ul><li>Unity SDK</li><li>TypeScript SDK</li><li>{t.using_mcp_and_agents_md}</li><li>{t.plugins}</li><li>{t.webhook_events}</li><li>{t.bff_pattern}</li><li>{t.api_keys_and_security}</li><li>{t.rate_limits_and_versioning}</li><li>{t.going_live_and_hosting}</li></ul></div>
+<section class="band light" id="directory" aria-labelledby="platform-h">
+  <div class="frame">
+    <div class="fd-head">
+      <div class="sh">
+        <H id="platform-h"><span>{t.find_the_system}</span> <span>{t.your_game_needs}</span></H>
+        <p>{t.the_whole_platform_under_five_headings_each}</p>
+      </div>
+      <p class="fd-total"><b>{systems.length}</b> {t.systems}<span>·</span><b>{groups.length}</b> {t.headings}</p>
+    </div>
+
+    <div class="fd-tools">
+      <div class="fd-search">
+        <label for="fd-q">{t.search_systems}</label>
+        <div class="fd-input"><svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M13.2 13.2L17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><input id="fd-q" type="search" placeholder={t.cloud_save_leaderboard_webhook} autocomplete="off" spellcheck="false"></div>
+        <p class="fd-hint">{u.searchHint}</p>
+      </div>
+      <div class="fd-cats" role="group" aria-label={t.filter_by_heading}>
+        <button type="button" data-g="" aria-pressed="true">{t.all} <span>{systems.length}</span></button>
+        {groups.map((g) => <button type="button" data-g={g.id} aria-pressed="false">{g[lang].name} <span>{systems.filter((s) => s.group === g.id).length}</span></button>)}
+      </div>
+    </div>
+
+    <div class="fd-body">
+      <div class="fd-list" id="fd-list" role="radiogroup" aria-label={t.systems_2}>
+        {groups.map((g) => (
+          <fieldset class="fd-grp" data-g={g.id} id={`g-${g.id}`}>
+            <legend><span class="fd-gn">{g[lang].name}</span><span class="fd-gd">{g[lang].desc}</span><span class="fd-gc">{systems.filter((s) => s.group === g.id).length}</span></legend>
+            <div class="slots">
+              {systems.filter((s) => s.group === g.id).map((s) => (
+                <label class="slot" data-g={g.id} data-k={`${s.en.name} ${s.tr.name} ${s.kw}`}>
+                  <input type="radio" name="fd-sys" value={s.id} checked={s.id === first.id} />
+                  <span class="slot-ic"><svg aria-hidden="true"><use href={`#${s.icon}`} /></svg></span>
+                  <span class="slot-nm">{s[lang].name}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        ))}
+        <div class="fd-empty" id="fd-empty" hidden><p>{t.no_system_matches_this_search}</p><button type="button" id="fd-clear">{t.clear_search}</button></div>
+      </div>
+      <aside class="fd-card" id="fd-card" aria-labelledby="fd-name">
+        <div class="fd-c-top"><span class="fd-c-ic"><svg aria-hidden="true"><use id="fd-c-icon" href={`#${first.icon}`} /></svg></span><span class="fd-c-grp" id="fd-c-grp">{fg[lang].name}</span></div>
+        <Sub id="fd-name">{first[lang].name}</Sub>
+        <p class="fd-c-desc" id="fd-c-desc" aria-live="polite">{first[lang].desc}</p>
+        <dl class="fd-c-meta">
+          <div><dt>{t.in_the_documentation}</dt><dd id="fd-c-path">{fg[lang].name} › {first[lang].name}</dd></div>
+          <div><dt>{t.heading}</dt><dd id="fd-c-gdesc">{fg[lang].desc}</dd></div>
+        </dl>
+        <div class="fd-c-sib"><span id="fd-c-sibl">{t.under_the_same_heading}</span><div class="fd-sibs" id="fd-c-sibs"></div></div>
+        <a class="arrow-link" id="fd-c-at" href={L('/') + '#m-player'}>{u.seeAt} {t.player_and_progress} <svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
+      </aside>
+    </div>
+    <script type="application/json" id="fd-data" set:html={JSON.stringify(data)} />
+    <p class="sr-only" id="fd-status" role="status"></p>
+    <p class="dir-note">{t.the_directory_follows_the_topics_of_the}</p>
   </div>
-  <p class="dnote">{t.the_directory_follows_the_topics}</p>
-</div>
 </section>

@@ -1,0 +1,31 @@
+---
+// Ana sayfa: geliştirici sayfasına üç giriş (Unity, TypeScript, MCP).
+import { useTranslations, localePath } from '../i18n/index.js';
+const { lang } = Astro.props;
+const t = useTranslations(lang).site, u = useTranslations(lang).ui;
+const L = (p) => localePath(lang, p);
+const cards = [
+  ['unity', 'U', t.i_build_with_unity, t.connect_player_accounts_cloud_saves_and_rewa, u.startUnity],
+  ['typescript', 'TS', t.i_build_web_games_with_typescript, t.handle_sign_in_and_reads_on_the, u.startTs],
+  ['mcp', '>_', t.with_your_coding_assistant_over_mcp, t.your_assistant_reads_your_games_catalog_and, u.startMcp],
+];
+---
+<section class="band dark" id="developers" aria-labelledby="devt-h">
+  <div class="frame">
+    <div class="sh center">
+      <h2 id="devt-h"><span>{t.start_with_the_tools}</span> <span>{t.you_already_use}</span></h2>
+      <p>{t.two_sdks_two_quick_start_guides_same}</p>
+    </div>
+    <div class="res three">
+      {cards.map(([id, mark, title, desc, cta]) => (
+        <a href={L('/developers/') + '#' + id}>
+          <span class="lg" aria-hidden="true">{mark}</span>
+          <b>{title}</b>
+          <span>{desc}</span>
+          <em>{cta} <svg aria-hidden="true"><use href="#i-arrow" /></svg></em>
+        </a>
+      ))}
+    </div>
+    <div class="teaser-foot"><a class="btn btn-line" href={L('/developers/')}>{u.devTeaserBtn} <svg aria-hidden="true"><use href="#i-arrow" /></svg></a></div>
+  </div>
+</section>

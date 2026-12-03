@@ -1,0 +1,23 @@
+---
+// Bulunamayan adresler. Barındırıcı dili bilmediği için sayfa İngilizcedir; Türkçe bağlantı da verilir.
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { defaultLocale, useTranslations, localePath } from '../i18n/index.js';
+const u = useTranslations(defaultLocale).ui, tr = useTranslations('tr').ui;
+---
+<Base lang={defaultLocale} title={`${u.notFoundTitle} · OpenPlay`} description={u.notFoundBody} path="/404/" noindex sub>
+  <SiteHeader lang={defaultLocale} path="/" always />
+  <main id="main">
+    <section class="band dark">
+      <div class="frame nf">
+        <div class="sh center"><h1><span>{u.notFoundTitle}</span></h1><p>{u.notFoundBody}</p></div>
+        <div class="cta-btns">
+          <a class="btn btn-amber" href={localePath(defaultLocale)}>{u.notFoundCta}</a>
+          <a class="btn btn-line" href={localePath('tr')} lang="tr" hreflang="tr">{tr.notFoundCta}</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <SiteFooter lang={defaultLocale} path="/" />
+</Base>

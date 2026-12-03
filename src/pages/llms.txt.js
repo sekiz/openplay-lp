@@ -8,7 +8,7 @@ export async function GET({ site }) {
   const body = [
     '# OpenPlay', '', `> ${t.meta.description}`, '',
     'OpenPlay is a game backend for studios and solo developers. Games connect through the Unity SDK or the TypeScript SDK, and teams manage players, items, currencies, rewards, leaderboards and content from a studio panel. Coding assistants can work with a game through MCP and a game-specific AGENTS.md.', '',
-    '## Product', `- [OpenPlay home](${abs('/')}): product overview, a worked example of a reward traced from game to studio panel, and SDK entry points`, `- [OpenPlay, Turkish](${abs('/tr/')}): the same page localized for Turkish readers`, '',
+    '## Product', `- [OpenPlay home](${abs('/')}): product overview and a worked example of a reward traced from game to studio panel`, `- [Platform directory](${abs('/platform/')}): every system under five headings, searchable, each with a one-line description`, `- [Developers](${abs('/developers/')}): Unity SDK, TypeScript SDK and MCP entry points with sample code`, `- [OpenPlay, Turkish](${abs('/tr/')}): the same site localized for Turkish readers`, '',
     '## Capabilities', '- Player: guest sign-in, email and password, OAuth and Google sign-in, account linking and deletion, sessions, characters, cloud save',
     '- Economy: items and inventory, currencies and balances, store, in-app purchases, rewards', '- Social and real-time: leaderboards, contests, chat, notifications, real-time connection and reconnection',
     '- Content and rules: scenes, assets and models, content groups, game rules, server time, several games in one studio',

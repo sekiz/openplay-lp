@@ -1,0 +1,212 @@
+---
+// Platform modülleri: stüdyo paneli, oyuncu, ekonomi, sosyal. Her modülde temsili bir panel ekranı.
+import { useTranslations, localePath } from '../i18n/index.js';
+import { code } from '../data/code.js';
+const { lang, page = false } = Astro.props;
+const t = useTranslations(lang).site;
+const L = (p) => localePath(lang, p);
+const u = useTranslations(lang).ui;
+---
+<section class="band light" id="modules" aria-labelledby="mod-h">
+  <div class="frame">
+    <div class="mod-head">
+      <div class="sh">
+        <h2 id="mod-h"><span>{t.what_happens_in_the_game}</span> <span>{t.shows_up_in_the_panel}</span></h2>
+      </div>
+      <a class="btn btn-line" href={L('/developers/')}>{t.quick_start} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+
+    <nav class="mod-nav" aria-label={t.platform_modules}>
+      <a href="#m-panel" aria-current="true"><span class="ic-tile"><svg aria-hidden="true"><use href="#i-panel"/></svg></span>{t.studio_panel}</a>
+      <a href="#m-player"><span class="ic-tile"><svg aria-hidden="true"><use href="#i-user"/></svg></span>{t.player_and_progress}</a>
+      <a href="#m-economy"><span class="ic-tile"><svg aria-hidden="true"><use href="#i-store"/></svg></span>{t.economy_and_content}</a>
+      <a href="#m-social"><span class="ic-tile"><svg aria-hidden="true"><use href="#i-chart"/></svg></span>{t.social_and_real_time}</a>
+    </nav>
+
+    <div class="mods">
+      <!-- 1 · Stüdyo paneli -->
+      <article class="mod" id="m-panel" aria-labelledby="m-panel-h">
+        <div class="mod-txt">
+          <span class="mod-label"><span class="ic-tile"><svg aria-hidden="true"><use href="#i-panel"/></svg></span>{t.studio_panel}</span>
+          <h3 id="m-panel-h">{t.a_reward_traced_from_game_to_panel}</h3>
+          <p>{t.ada_crosses_the_finish_line_and_earns}</p>
+          <button class="replay" id="replay" type="button"><svg aria-hidden="true"><use href="#i-replay"/></svg>{t.replay}</button>
+          <hr>
+          <ol class="checks trace" id="trace">
+            <li><div><b>{t.stage_complete}</b><span>{t.coast_stage_finish_game_client}</span></div><time>{t.n_2_32_05_pm}</time></li>
+            <li><div><b>{t.reward_granted}</b><span>{t.n_1_sprint_badge_and_120_coins}</span></div><time>{t.n_2_32_05_pm}</time></li>
+            <li><div><b>{t.added_to_inventory}</b><span>{t.ada_car_7}</span></div><time>{t.n_2_32_06_pm}</time></li>
+            <li><div><b>{t.balance_updated}</b><span>{t.n_1_250_1_370_coins}</span></div><time>{t.n_2_32_06_pm}</time></li>
+          </ol>
+          <p class="sr-only" id="trace-status" role="status" data-done={u.traceDone}></p>
+        </div>
+        <div class="mod-art">
+          <img class="art" src="/assets/race-bg.webp" width="1440" height="810" alt="" loading="lazy">
+          <div class="shade-art" aria-hidden="true"></div>
+          <div class="ui" role="img" aria-label={t.sample_panel_screen_a_new_sprint_badge}>
+            <div class="ui-top"><span>{t.sample_studio_coast_rally_players} <b>{t.ada}</b></span><span class="ui-acts"><span>{t.find_player}</span><span>{t.grant_item}</span></span></div>
+            <div class="ui-player">
+              <span class="av">A</span>
+              <div><div class="nm">{t.ada} <span class="on-tag">{t.online}</span></div><div class="st">{t.google_account_linked_last_sign_in_2}</div></div>
+              <div class="ui-bal"><div><small>{t.coins}</small><span id="bal" data-from={t.n_1_250} data-to={t.n_1_370}>{t.n_1_370}</span></div><div><small>{t.gems}</small><span>24</span></div></div>
+            </div>
+            <div class="ui-tabs"><span>{t.profile}</span><span class="on">{t.inventory}<i>4</i></span><span>{t.balance}</span><span>{t.rewards}</span><span>{t.characters}<i>2</i></span><span>{t.sessions}</span></div>
+            <table>
+              <thead><tr><th>{t.item}</th><th>{t.rarity}</th><th class="src">{t.source}</th><th class="t">{t.time}</th></tr></thead>
+              <tbody>
+                <tr class="new" id="row-new"><td>{t.sprint_badge}<span class="newtag">{t.new}</span><span class="id">{t.item_sprint_badge}</span></td><td>{t.rare}</td><td class="src">{t.reward}<span class="sub">{t.coast_stage_finish}</span></td><td class="t">{t.n_2_32_pm}</td></tr>
+                <tr><td>{t.rain_tire_2}<span class="id">{t.item_rain_tire}</span></td><td>{t.common}</td><td class="src">{t.store}<span class="sub">{t.n_300_coins}</span></td><td class="t">{t.yesterday}</td></tr>
+                <tr><td>{t.coast_stage_pace_notes}<span class="id">{t.item_pace_notes_coast}</span></td><td>{t.common}</td><td class="src">{t.reward}<span class="sub">{t.first_stage}</span></td><td class="t">{t.nov_5}</td></tr>
+                <tr><td>{t.repair_kit_5}<span class="id">{t.item_repair_kit}</span></td><td>{t.common}</td><td class="src">{t.store}<span class="sub">{t.service_pack}</span></td><td class="t">{t.nov_3}</td></tr>
+              </tbody>
+            </table>
+            <div class="ui-sec"><span>{t.recent_activity}</span><span>{t.today}</span></div>
+            <ul class="ui-list">
+              <li><span class="amt">{t.n_120_coins}</span><span>{t.coast_stage_finish_reward}</span><span class="t2">{t.n_2_32_pm}</span></li>
+              <li><span class="amt neg">{t.save_1}</span><span>{t.cloud_save_written_48_kb}</span><span class="t2">{t.n_2_32_pm}</span></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2 · Oyuncu ve ilerleme -->
+      <article class="mod" id="m-player" aria-labelledby="m-player-h">
+        <div class="mod-txt">
+          <span class="mod-label"><span class="ic-tile"><svg aria-hidden="true"><use href="#i-user"/></svg></span>{t.player_and_progress}</span>
+          <h3 id="m-player-h">{t.save_every_players_progress}</h3>
+          <p>{t.the_player_starts_as_a_guest_once}</p>
+          <div class="mod-links"><a class="arrow-link" href={L('/platform/') + '#account-linking-and-deletion'} data-sys="account-linking-and-deletion">{t.identity_and_accounts_guide} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+          <hr>
+          <ul class="checks">
+            <li><div><b>{t.guest_sign_in}</b><span>{t.a_first_session_with_no_sign_up}</span></div></li>
+            <li><div><b>{t.account_linking}</b><span>{t.a_permanent_account_with_email_oauth_or}</span></div></li>
+            <li><div><b>{t.characters}</b><span>{t.several_characters_under_one_player}</span></div></li>
+            <li><div><b>{t.cloud_save}</b><span>{t.progress_travels_between_devices}</span></div></li>
+          </ul>
+        </div>
+        <div class="mod-art">
+          <img class="art" src="/assets/camp-bg.webp" width="1440" height="810" alt="" loading="lazy">
+          <div class="shade-art" aria-hidden="true"></div>
+          <div class="ui" role="img" aria-label={t.sample_player_profile_ada_who_started_as}>
+            <div class="ui-player">
+              <span class="av">A</span>
+              <div><div class="nm">{t.ada} <span class="on-tag">{t.online}</span></div><div class="st" style="font-family:var(--font-mono)">ply_7f3a91c2</div></div>
+              <span class="tag" style="margin-left:auto">{t.sample_screen}</span>
+            </div>
+            <div class="ui-cols">
+              <div>
+                <div class="ui-sec"><span>{t.account}</span></div>
+                <ul class="ui-list">
+                  <li><span class="dot"></span><span>{t.started_as_a_guest}<small>{t.november_3_web}</small></span><span></span></li>
+                  <li><span class="dot"></span><span>{t.google_account_linked}<small>{t.november_5_progress_kept}</small></span><span></span></li>
+                  <li><span class="dot off"></span><span>{t.email_and_password}<small>{t.not_linked}</small></span><span></span></li>
+                </ul>
+              </div>
+              <div>
+                <div class="ui-sec"><span>{t.characters}</span><span>2</span></div>
+                <ul class="ui-list">
+                  <li><span class="av" style="width:28px;height:28px;font-size:12px">A</span><span>{t.driver_ada}<small>{t.active_character}</small></span><span class="lvl">{t.level_12}</span></li>
+                  <li><span class="av alt" style="width:28px;height:28px;font-size:12px">M</span><span>{t.co_driver_max}<small>{t.last_played_november_9}</small></span><span class="lvl">{t.level_4}</span></li>
+                </ul>
+              </div>
+            </div>
+            <div class="ui-sec"><span>{t.cloud_save}</span><span>{t.n_2_saves_99_kb}</span></div>
+            <div class="saves">
+              <div class="save"><div class="r"><b>{t.save_1}</b><span class="ok-tag">{t.synced}</span></div><small>{t.coast_stage_part_3}</small><div class="bar-p"><i></i></div><small>{t.today_2_32_pm_48_kb_unity}</small></div>
+              <div class="save"><div class="r"><b>{t.autosave}</b><span class="ok-tag">{t.synced}</span></div><small>{t.coast_cup_stage_2}</small><div class="bar-p"><i style="width:56%"></i></div><small>{t.today_2_29_pm_51_kb_web}</small></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3 · Ekonomi ve içerik -->
+      <article class="mod" id="m-economy" aria-labelledby="m-economy-h">
+        <div class="mod-txt">
+          <span class="mod-label"><span class="ic-tile"><svg aria-hidden="true"><use href="#i-store"/></svg></span>{t.economy_and_content}</span>
+          <h3 id="m-economy-h">{t.follow_an_item_from_the_catalog_to}</h3>
+          <p>{t.define_the_item_once_it_shows_up}</p>
+          <div class="mod-links"><a class="arrow-link" href={L('/platform/') + '#items-and-inventory'} data-sys="items-and-inventory">{t.economy_guides} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+          <hr>
+          <ul class="checks">
+            <li><div><b>{t.store}</b><span>{t.edit_offers_and_prices_in_the_panel}</span></div></li>
+            <li><div><b>{t.purchases}</b><span>{t.an_in_app_purchase_is_verified_on}</span></div></li>
+            <li><div><b>{t.balance}</b><span>{t.every_credit_and_debit_appears_in_the}</span></div></li>
+          </ul>
+        </div>
+        <div class="mod-art">
+          <img class="art" src="/assets/town-bg.webp" width="1440" height="810" alt="" loading="lazy">
+          <div class="shade-art" aria-hidden="true"></div>
+          <ol class="flow" aria-label={t.sample_item_flow_catalog_reward_inventory}>
+            <li style="list-style:none">
+              <div class="ui">
+                <div class="flow-n"><b>1</b>{t.define_in_the_catalog}</div>
+                <div class="item-h"><span class="badge-ic"><svg aria-hidden="true"><use href="#i-badge"/></svg></span><div><b>{t.sprint_badge}</b><small>{t.item_sprint_badge}</small></div></div>
+                <ul class="kv"><li><span>{t.rarity}</span><span>{t.rare}</span></li><li><span>{t.type}</span><span>{t.badge_not_stackable}</span></li><li><span>{t.store_price}</span><span>{t.n_450_coins}</span></li><li><span>{t.content_group}</span><span>{t.coast_stage}</span></li></ul>
+              </div>
+            </li>
+            <li style="list-style:none">
+              <div class="ui">
+                <div class="flow-n"><b>2</b>{t.attach_to_a_reward}</div>
+                <div class="item-h"><div><b>{t.coast_stage_finish}</b><small>{t.reward_active}</small></div></div>
+                <ul class="kv"><li><span>{t.item}</span><span>{t.n_1_sprint_badge}</span></li><li><span>{t.currency_reward}</span><span>{t.n_120_coins}</span></li><li><span>{t.condition}</span><span>{t.when_the_stage_is_completed}</span></li><li><span>{t.repeat}</span><span>{t.once_per_player}</span></li><li><span>{t.granted_to}</span><span>{t.n_214_players}</span></li></ul>
+              </div>
+            </li>
+            <li style="list-style:none">
+              <div class="ui">
+                <div class="flow-n"><b>3</b>{t.see_it_on_the_player}</div>
+                <div class="item-h"><div><b>{t.adas_inventory}</b><small>{t.n_2_32_pm}</small></div></div>
+                <ul class="kv"><li><span>{t.sprint_badge}</span><span>{t.n_1_item}</span></li><li><span>{t.coin_balance}</span><span>{t.n_1_250_1_370}</span></li><li><span>{t.gem_balance}</span><span>24</span></li><li><span>{t.character}</span><span>{t.driver_ada}</span></li></ul>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </article>
+
+      <!-- 4 · Sosyal ve gerçek zamanlı -->
+      <article class="mod" id="m-social" aria-labelledby="m-social-h">
+        <div class="mod-txt">
+          <span class="mod-label"><span class="ic-tile"><svg aria-hidden="true"><use href="#i-chart"/></svg></span>{t.social_and_real_time}</span>
+          <h3 id="m-social-h">{t.bring_players_into_the_same_contest}</h3>
+          <p>{t.leaderboards_chat_and_notifications_use_the}</p>
+          <div class="mod-links">
+            <a class="arrow-link" href={L('/platform/') + '#real-time-connection'} data-sys="real-time-connection">{t.real_time_protocol} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="arrow-link" href={L('/platform/') + '#contests'} data-sys="contests">{t.contests_and_leaderboards} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+          <hr>
+          <ul class="checks">
+            <li><div><b>{t.contests_and_leaderboards}</b><span>{t.start_a_timed_contest_and_watch_the}</span></div></li>
+            <li><div><b>{t.chat_and_real_time_connection}</b><span>{t.when_the_connection_drops_the_player_picks}</span></div></li>
+            <li><div><b>{t.notifications}</b><span>{t.send_an_in_game_event_to_the}</span></div></li>
+          </ul>
+          <p class="note-sm">{t.real_time_connection_reconnection_and_limits}</p>
+        </div>
+        <div class="mod-art">
+          <img class="art" src="/assets/arcade-bg.webp" width="1440" height="810" alt="" loading="lazy">
+          <div class="shade-art" aria-hidden="true"></div>
+          <div class="social" role="img" aria-label={t.sample_coast_cup_rankings_cup_chat_and}>
+            <div class="ui lb">
+              <div class="ui-top"><b>{t.coast_cup}</b><span>{t.ends_in_1_day_6_hours}</span></div>
+              <ol>
+                <li><span class="r">1</span><span>{t.galeforce}</span><span class="s">{t.n_18_420}</span></li>
+                <li><span class="r">2</span><span>{t.northwind}</span><span class="s">{t.n_17_960}</span></li>
+                <li class="me"><span class="r">3</span><span>{t.ada}<em>{t.up_1_place}</em></span><span class="s">{t.n_17_105}</span></li>
+                <li><span class="r">4</span><span>{t.sirocco}</span><span class="s">{t.n_15_300}</span></li>
+                <li><span class="r">5</span><span>{t.zephyr_34}</span><span class="s">{t.n_14_870}</span></li>
+              </ol>
+            </div>
+            <div class="ui">
+              <div class="ui-top"><b>{t.cup_chat}</b><span class="on-tag" style="margin:0">{t.connected}</span></div>
+              <div class="chat">
+                <div class="msg"><small>{t.northwind}</small><p>{t.last_corner_of_the_coast_stage_is}</p></div>
+                <div class="msg me"><small>{t.ada}</small><p>{t.got_the_badge_heading_into_the_final}</p></div>
+                <span class="sys">{t.reconnected_2_messages_synced}</span>
+                <div class="msg"><small>{t.galeforce}</small><p>{t.congrats_on_third_place_ada}</p></div>
+              </div>
+            </div>
+            <div class="notif"><span class="badge-ic"><svg aria-hidden="true"><use href="#i-chart"/></svg></span><div><small>{t.coast_rally_now}</small>{t.you_moved_up_to_3rd_place_in}</div></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
